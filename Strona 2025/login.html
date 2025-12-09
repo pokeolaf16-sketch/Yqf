@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Logowanie – YQF.fut</title>
+<link rel="stylesheet" href="style.css">
+<script src="auth.js" defer></script>
+</head>
+<body>
+
+<header>
+  <div class="logo">⚽ YQF.<span>fut</span></div>
+  <nav>
+    <a href="index.html">Strona Główna</a>
+    <a href="posts.html">Posty</a>
+    <a href="login.html" id="loginNav">Logowanie</a>
+    <a href="admin.html" id="adminNav" style="display:none;">Panel Admina</a>
+    <a href="#" id="logoutNav" style="display:none;" onclick="logout()">Wyloguj</a>
+  </nav>
+</header>
+
+<main>
+  <!-- LOGOWANIE -->
+  <div class="form-container fade-in" id="loginBox">
+    <h2>Logowanie</h2>
+    <form id="loginForm">
+      <input id="email" type="email" placeholder="Email" required>
+      <input id="password" type="password" placeholder="Hasło" required>
+      <button type="submit">Zaloguj</button>
+    </form>
+    <p>Nie masz konta? <a href="#" id="goRegister">Zarejestruj się</a></p>
+  </div>
+
+  <!-- REJESTRACJA -->
+  <div class="form-container fade-in" id="registerBox" style="display:none;">
+    <h2>Rejestracja</h2>
+    <input id="regEmail" type="email" placeholder="Email" required>
+    <input id="regPassword" type="password" placeholder="Hasło" required>
+    <select id="regRole">
+      <option value="user">Użytkownik</option>
+      <option value="author">Autor</option>
+    </select>
+    <button onclick="register()">Utwórz konto</button>
+    <p><a href="#" id="goLogin">Masz konto? Zaloguj się</a></p>
+  </div>
+</main>
+
+<script>
+// Przełączanie między logowaniem a rejestracją
+const loginBox = document.getElementById("loginBox");
+const registerBox = document.getElementById("registerBox");
+
+document.getElementById("goRegister").onclick = () => {
+  loginBox.style.display = "none";
+  registerBox.style.display = "block";
+};
+
+document.getElementById("goLogin").onclick = () => {
+  loginBox.style.display = "block";
+  registerBox.style.display = "none";
+};
+</script>
+
+<!-- Podłączamy login.js -->
+<script src="login.js"></script>
+
+</body>
+</html>
+

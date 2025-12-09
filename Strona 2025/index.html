@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YQF.fut – Blog Piłkarski</title>
+<link rel="stylesheet" href="style.css">
+<script src="auth.js" defer></script>
+<script src="posts.js" defer></script> 
+</head>
+<body>
+
+<header>
+  <div class="logo">⚽ YQF.<span>fut</span></div>
+  <nav>
+    <a href="index.html">Strona Główna</a>
+    <a href="posts.html">Posty</a>
+    <a href="login.html" id="loginNav">Logowanie</a>
+    <a href="admin.html" id="adminNav" style="display:none;">Panel Admina</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Witaj na YQF.fut</h1>
+  <p>Analizy, komentarze i aktualności ze świata futbolu – wszystko w jednym miejscu!</p>
+  <a class="cta" href="posts.html">Zobacz Posty →</a>
+</section>
+
+<div class="container">
+  <h2>Najnowsze posty</h2>
+  <div class="posts-grid" id="postsPreview"></div>
+</div>
+
+<footer>
+  © 2025 YQF.fut – Wszystkie prawa zastrzeżone
+</footer>
+
+<script>
+</script>
+
+</body>
+</html>
+<nav>
+  <a href="index.html">Strona Główna</a>
+  <a href="posts.html">Posty</a>
+  <a href="login.html" id="loginNav">Logowanie</a>
+  <a href="admin.html" id="adminNav" style="display:none;">Panel Admina</a>
+  <a href="#" id="logoutNav" style="display:none;" onclick="logout()">Wyloguj</a>
+</nav>

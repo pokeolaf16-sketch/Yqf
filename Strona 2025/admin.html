@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Panel Admina — YQF.fut</title>
+
+<!-- STYLE -->
+<link rel="stylesheet" href="style.css">
+
+<style>
+    body {
+        background: #0f0f0f;
+        color: #fff;
+        font-family: Arial, sans-serif;
+        margin: 0;
+    }
+
+    header {
+        display: flex;
+        justify-content: space-between;
+        padding: 15px 30px;
+        background: #121212;
+        border-bottom: 2px solid #222;
+    }
+
+    header .logo {
+        font-size: 26px;
+        font-weight: bold;
+    }
+
+    header nav a {
+        color: #fff;
+        margin-left: 18px;
+        text-decoration: none;
+        font-size: 18px;
+    }
+
+    .container {
+        max-width: 900px;
+        margin: 40px auto;
+        padding: 20px;
+    }
+
+    .card {
+        background: #1a1a1a;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 0 15px rgba(255, 255, 255, 0.04);
+    }
+
+    h2 {
+        margin-bottom: 20px;
+    }
+
+    label {
+        display: block;
+        font-size: 16px;
+        margin-bottom: 12px;
+    }
+
+    input, textarea {
+        width: 100%;
+        padding: 12px;
+        border-radius: 10px;
+        border: none;
+        margin-top: 6px;
+        background: #2a2a2a;
+        color: #fff;
+        font-size: 16px;
+    }
+
+    button {
+        padding: 12px 20px;
+        border-radius: 10px;
+        border: none;
+        cursor: pointer;
+        font-size: 16px;
+    }
+
+    .btn.primary {
+        background: #008cff;
+        color: white;
+    }
+
+    .btn.primary:hover {
+        background: #0aa0ff;
+    }
+
+    .btn {
+        background: #333;
+        color: #ddd;
+    }
+
+    .btn:hover {
+        background: #444;
+    }
+</style>
+</head>
+
+
+<body>
+
+<header>
+  <div class="logo">⚽ YQF.<span style="color:#00c8ff">fut</span></div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="posts.html">Posty</a>
+  </nav>
+</header>
+
+
+<main class="container">
+  <section class="card fade-in">
+
+    <h2>Dodaj nowy post</h2>
+
+    <form id="postForm">
+      <label>
+        Tytuł posta:
+        <input id="postTitle" type="text" placeholder="Wpisz tytuł" required>
+      </label>
+
+      <label>
+        Treść posta:
+        <textarea id="postContent" rows="7" placeholder="Treść posta..." required></textarea>
+      </label>
+
+      <div style="display:flex; gap:14px; margin-top:15px;">
+        <button type="submit" class="btn primary">Opublikuj</button>
+        <button type="button" class="btn" onclick="location.href='posts.html'">Zobacz posty</button>
+      </div>
+    </form>
+
+  </section>
+</main>
+
+
+<script>
+// ===============================
+//  WYSYŁANIE POSTA DO BACKENDU
+// ===============================
+
+document.getElementById("postForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const author = localStorage.getItem("loggedUser");
+    if (!author) return alert("Musisz być zalogowany jako admin!");
+
+    const title = document.getElementById("postTitle").value.trim();
+    const content = document.getElementById("postContent").value.trim();
+
+    if (!title || !content) {
+        alert("Wypełnij wszystkie pola!");
+        return;
+    }
+
+    const res = await fetch("http://localhost:3000/posts", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({ title, content, author })
+    });
+
+    if (res.ok) {
+        alert("Post został dodany!");
+        document.getElementById("postForm").reset();
+    } else {
+        alert("Błąd podczas dodawania posta.");
+    }
+});
+</script>
+
+<script src="auth.js" defer></script>
+</body>
+</html>
